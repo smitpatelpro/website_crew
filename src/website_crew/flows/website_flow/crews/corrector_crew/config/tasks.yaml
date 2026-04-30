@@ -1,0 +1,11 @@
+website_content_correction:
+  description: >
+    Review the provided website content:
+    {website_content}
+
+    Identify any errors, awkward phrasing, inconsistencies, or areas where the content could be more engaging or better aligned with the topic: {topic}.
+
+    Provide the corrected and improved version of the content.
+  expected_output: >
+    A refined and improved version of the website content in markdown format.
+  agent: corrector
