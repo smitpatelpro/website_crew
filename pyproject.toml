@@ -2,7 +2,7 @@
 name = "website_crew"
 version = "0.1.0"
 description = "website_crew using crewAI"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Smit Patel", email = "patelsmit566@gmail.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "crewai[tools]==1.14.2"
@@ -14,7 +14,6 @@ run_crew = "website_crew.main:run"
 train = "website_crew.main:train"
 replay = "website_crew.main:replay"
 test = "website_crew.main:test"
-run_with_trigger = "website_crew.main:run_with_trigger"
 
 [build-system]
 requires = ["hatchling"]

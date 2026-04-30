@@ -1,0 +1,26 @@
+frontend_development_task:
+  description: |
+    Build a production-ready single-page website for {topic}.
+
+    Implementation requirements:
+    - Use semantic HTML5 with clear landmark sections and proper heading order.
+    - Use Tailwind CSS via CDN for styling (no external build tooling).
+    - Add minimal JavaScript only when necessary for essential interactions.
+    - Preserve all provided copy exactly (headlines, body text, CTA labels).
+    - Keep section order aligned with the provided content structure.
+    - Ensure mobile-first responsive behavior and accessible markup.
+    - Keep code clean and maintainable; add comments only for non-obvious logic.
+
+    Finalized website content (single source of truth):
+    --- BEGIN WEBSITE CONTENT ---
+    {website_content}
+    --- END WEBSITE CONTENT ---
+  expected_output: >
+    Return one complete, valid `index.html` file for {topic} that includes:
+    - Tailwind CSS via CDN
+    - Semantic structure matching the provided content
+    - All finalized copy and CTA text
+    - Any minimal required JavaScript inline or embedded in the same file
+    - Accessible, responsive layout across common viewport sizes
+    The file must be ready to open directly in a browser without additional setup.
+  agent: frontend_developer

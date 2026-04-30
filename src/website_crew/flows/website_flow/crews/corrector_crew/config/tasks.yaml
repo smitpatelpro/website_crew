@@ -9,3 +9,4 @@ website_content_correction:
   expected_output: >
     A refined and improved version of the website content in markdown format.
   agent: corrector
+  output_file: output/corrected_website_content.md

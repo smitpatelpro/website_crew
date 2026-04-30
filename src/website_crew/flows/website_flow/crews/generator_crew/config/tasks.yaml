@@ -1,10 +1,12 @@
 generate_website_content:
   description: >
-    Generate the initial content for the website based on the provided topic, desired tone, and structured sections.
+    Generate the initial content for a website about {topic}.
+    Use {topic} as the core subject across all sections.
     Ensure the content is engaging, relevant, and follows the specified structure.
     The output should be a markdown file with clear headings for each section.
     Focus on providing a comprehensive first draft for the entire website.
   expected_output: >
-    A complete markdown file containing all generated website content, structured with headings for each section.
+    A complete markdown file about {topic}, containing all generated website content,
+    structured with headings for each section.
   agent: generator
   output_file: output/generated_website_content.md

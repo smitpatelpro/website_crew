@@ -1,54 +1,67 @@
-# WebsiteCrew Crew
+# Website Crew Flow
 
-Welcome to the WebsiteCrew Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Flow-driven website generation project built with [CrewAI](https://docs.crewai.com).
 
-## Installation
+## What This Project Does
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+This project generates a website in three stages:
 
-First, if you haven't already, install uv:
+1. `GeneratorCrew` creates initial markdown website content.
+2. `CorrectorCrew` refines that content.
+3. `DeveloperCrew` converts approved content into final `index.html`.
 
-```bash
-pip install uv
-```
+The orchestration lives in `src/website_crew/flows/website_flow/website_flow.py`.
 
-Next, navigate to your project directory and install the dependencies:
+## Requirements
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
+- Python `>=3.10,<3.14`
+- [uv](https://docs.astral.sh/uv/) installed
+- CrewAI dependency from `pyproject.toml` (`crewai[tools]==1.14.2`)
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+## Setup
 
-- Modify `src/website_crew/config/agents.yaml` to define your agents
-- Modify `src/website_crew/config/tasks.yaml` to define your tasks
-- Modify `src/website_crew/crew.py` to add your own logic, tools and specific args
-- Modify `src/website_crew/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+From project root:
 
 ```bash
-$ crewai run
+uv sync
 ```
 
-This command initializes the website_crew Crew, assembling the agents and assigning them tasks as defined in your configuration.
+Configure `.env` (example for local Ollama):
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+```env
+MODEL=ollama/qwen3.5:9b
+API_BASE=http://localhost:11434
+```
 
-## Understanding Your Crew
+## Run
 
-The website_crew Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+### Default run
 
-## Support
+Uses the topic defined in `src/website_crew/main.py`:
 
-For support, questions, or feedback regarding the WebsiteCrew Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+```bash
+crewai run
+```
 
-Let's create wonders together with the power and simplicity of crewAI.
+or
+
+```bash
+uv run run_crew
+```
+
+## Output Files
+
+Generated artifacts are written to:
+
+- `output/generated_website_content.md` (generator output)
+- `output/corrected_website_content.md` (corrector output)
+- `output/final_output.md` (final approved markdown from flow)
+- `output/index.html` (final frontend output)
+
+## Project Structure
+
+- `src/website_crew/main.py` - run entrypoints (`run`, `run_with_trigger`)
+- `src/website_crew/flows/website_flow/website_flow.py` - flow orchestration
+- `src/website_crew/flows/website_flow/crews/generator_crew/` - generation crew
+- `src/website_crew/flows/website_flow/crews/corrector_crew/` - correction crew
+- `src/website_crew/flows/website_flow/crews/developer_crew/` - frontend crew
